@@ -24,7 +24,6 @@
     tapping-term-ms = <170>;
 };
 
-// Layer definitions
 #define BASE 0
 #define POINTER 1
 #define LOWER 2
@@ -36,7 +35,6 @@
 
 / {
   behaviors {
-    // Hold-tap behavior for layer with tap-preferred
     blt: blt {
       compatible = "zmk,behavior-hold-tap";
       #binding-cells = <2>;
@@ -47,7 +45,6 @@
       bindings = <&mo>, <&kp>;
     };
 
-    // Tap-dance for GUI/Ctrl+B
     gui_ctrlb: gui_ctrlb {
       compatible = "zmk,behavior-tap-dance";
       #binding-cells = <0>;
@@ -55,7 +52,6 @@
       bindings = <&kp LGUI>, <&kp LC(B)>;
     };
 
-    // Tap/hold Alt, double-tap Ctrl+Shift+Z
     lalt_dt: lalt_dt {
       compatible = "zmk,behavior-tap-dance";
       #binding-cells = <0>;
@@ -63,7 +59,6 @@
       bindings = <&kp LALT>, <&kp LC(LS(Z))>;
     };
 
-    // Home row mods - Left hand
     hml: home_row_mod_left {
       compatible = "zmk,behavior-hold-tap";
       #binding-cells = <2>;
@@ -72,11 +67,10 @@
       tapping-term-ms = <280>;
       quick-tap-ms = <175>;
       bindings = <&kp>, <&kp>;
-      hold-trigger-key-positions = <6 7 8 9 10 11 18 19 20 21 22 23 30 31 32 33 34 35 42 43 44 45 46 47 53 54 55>; // Right side keys
+      hold-trigger-key-positions = <6 7 8 9 10 11 18 19 20 21 22 23 30 31 32 33 34 35 42 43 44 45 46 47 53 54 55>;
       hold-trigger-on-release;
     };
 
-    // Home row mods - Right hand
     hmr: home_row_mod_right {
       compatible = "zmk,behavior-hold-tap";
       #binding-cells = <2>;
@@ -85,22 +79,17 @@
       tapping-term-ms = <280>;
       quick-tap-ms = <175>;
       bindings = <&kp>, <&kp>;
-      hold-trigger-key-positions = <0 1 2 3 4 5 12 13 14 15 16 17 24 25 26 27 28 29 36 37 38 39 40 41 48 49 50 51 52>; // Left side keys
+      hold-trigger-key-positions = <0 1 2 3 4 5 12 13 14 15 16 17 24 25 26 27 28 29 36 37 38 39 40 41 48 49 50 51 52>;
       hold-trigger-on-release;
     };
 
-    // RGB controls routed globally so split halves stay in sync.
     rgb_loc: rgbloc {
       compatible = "zmk,behavior-rgb-local";
       #binding-cells = <2>;
     };
-
-    // RGB controls: dedicated direct bindings.
-
   };
 
   macros {
-    // Ctrl+Alt+Cmd macro
     CAC: CAC {
       compatible = "zmk,behavior-macro-one-param";
       #binding-cells = <1>;
@@ -112,7 +101,6 @@
         ;
     };
 
-    // Ctrl+Shift+Alt macro
     CSA: CSA {
       compatible = "zmk,behavior-macro-one-param";
       #binding-cells = <1>;
@@ -124,7 +112,6 @@
         ;
     };
 
-    // Ctrl+Alt macro
     CA: CA {
       compatible = "zmk,behavior-macro-one-param";
       #binding-cells = <1>;
@@ -136,7 +123,6 @@
         ;
     };
 
-    // Hold Ctrl+Cmd+Left Click while key is pressed (for mouse drag window actions)
     ctrl_cmd_hold: ctrl_cmd_hold {
       compatible = "zmk,behavior-macro";
       wait-ms = <0>;
@@ -148,14 +134,6 @@
         , <&macro_release &mkp LCLK &kp LCTRL &kp LGUI>
         ;
     };
-
-    lang_switch: lang_switch {
-        compatible = "zmk,behavior-macro";
-        #binding-cells = <0>;
-        bindings
-            = <&macro_tap &kp LALT &kp LSHFT>
-            ;
-    };
   };
 
   combos {
@@ -163,43 +141,21 @@
     timeout-ms = <20>;
     require-prior-idle-ms = <250>;
 
-    // Studio Unlock Combo - all three right thumb keys
     combo_studio_unlock {
       timeout-ms = <50>;
       key-positions = <53 54 55>;
       bindings = <&studio_unlock>;
     };
 
-    // Gaming layer toggle combo - keys 49, 55, 54
     combo_gaming_toggle {
       timeout-ms = <50>;
       key-positions = <49 55 54>;
       bindings = <&tog GAMING>;
     };
-
   };
 
   keymap {
     compatible = "zmk,keymap";
-
-// ╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮   ╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮
-//    0             1             2             3             4             5                 6             7             8             9            10            11
-// ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤   ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
-//   12            13            14            15            16            17                18            19            20            21            22            23
-// ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤   ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
-//   24            25            26            27            28            29                30            31            32            33            34            35
-// ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤   ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
-//   36            37            38            39            40            41                42            43            44            45            46            47
-// ╰─────────────┴─────────────┴─────────────┴─────────────┴─────────────┴─────────────╯   ╰─────────────┴─────────────┴─────────────┴─────────────┴─────────────┴─────────────╯
-//               ╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮   ╭─────────────┬─────────────┬─────────────╮
-//                  48            49            50            51            52                53            54            55
-//               ╰─────────────┴─────────────┴─────────────┴─────────────┴─────────────╯   ╰─────────────┴─────────────┴─────────────╯
-//                                                                         Actual Key Positions
-//                                          ╭─────────────┬─────────────┬─────────────╮    ╭─────────────┬─────────────╮
-//                                             50           51            48                 55            54
-//                                          ╰─────────────┼─────────────┼─────────────┤    ├─────────────┼─────────────╯
-//                                                          52            49                 53
-//                                                        ╰─────────────┴─────────────╯    ╰─────────────╯
 
     base_layer {
       label = "BASE";
@@ -212,10 +168,10 @@
 // ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤   ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
     &kp LSHFT     &kp A         &kp S         &kp D         &kp F         &kp G            &kp H         &kp J         &kp K         &kp L         &kp SEMI      &kp SQT
 // ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤   ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
-    &kp LCTRL     &hml LGUI Z   &hml LALT X   &hml LCTRL C  &hml LSHIFT V &kp B            &kp N         &hmr RSHIFT M &hmr RCTRL COMMA&hmr RALT DOT &hmr RGUI FSLH&kp RBKT
+    &kp LCTRL     &hml LGUI Z   &hml LALT X   &hml LCTRL C  &hml LSHIFT V &kp B            &kp N         &hmr RSHIFT M &hmr RCTRL COMMA &hmr RALT DOT &hmr RGUI FSLH &kp RBKT
 // ╰─────────────┴─────────────┴─────────────┴─────────────┴─────────────┴─────────────╯   ╰─────────────┴─────────────┴─────────────┴─────────────┴─────────────┴─────────────╯
 //               ╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮   ╭─────────────┬─────────────┬─────────────╮
-                  &kp LGUI      &mo LOWER     &kp SPACE     &lang_switch  &kp LALT         &kp BSPC      &blt SYMBOLS RET&blt RAISE DEL
+                  &kp LGUI      &mo LOWER     &kp SPACE     &kp LA(LSHFT) &kp LALT         &kp BSPC      &blt SYMBOLS RET &blt RAISE DEL
 //               ╰─────────────┴─────────────┴─────────────┴─────────────┴─────────────╯   ╰─────────────┴─────────────┴─────────────╯
       >;
     };
@@ -229,9 +185,9 @@
 // ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤   ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
     &kp LA(TAB)   &kp LGUI      &kp LALT      &mo SNIPING   &mkp MB4      &mkp MB5         &kp HOME      &kp PG_DN     &kp PG_UP     &kp END       &kp F11       &kp F12
 // ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤   ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
-    &kp RCTRL     &kp LG(A)     &ctrl_cmd_hold&mkp RCLK     &mkp LCLK     &mkp MCLK        &kp LEFT      &kp DOWN      &kp UP        &kp RIGHT     &kp MINUS     &kp EQUAL
+    &kp RCTRL     &kp LG(A)     &ctrl_cmd_hold &mkp RCLK     &mkp LCLK     &mkp MCLK        &kp LEFT      &kp DOWN      &kp UP        &kp RIGHT     &kp MINUS     &kp EQUAL
 // ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤   ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
-    &kp LSFT      &hml LGUI LG(Z)&hml LALT LG(X)&hml LCTRL LG(C)&hml LSHIFT LG(V)&mo SCROLL       &kp RC(LS(TAB))&hmr RSHIFT LC(TAB)&hmr RCTRL INS&hmr RALT INS &hmr RGUI LBKT&kp RBKT
+    &kp LSFT      &hml LGUI LG(Z) &hml LALT LG(X) &hml LCTRL LG(C) &hml LSHIFT LG(V) &mo SCROLL       &kp RC(LS(TAB)) &hmr RSHIFT LC(TAB) &hmr RCTRL INS &hmr RALT INS &hmr RGUI LBKT &kp RBKT
 // ╰─────────────┴─────────────┴─────────────┴─────────────┴─────────────┴─────────────╯   ╰─────────────┴─────────────┴─────────────┴─────────────┴─────────────┴─────────────╯
 //               ╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮   ╭─────────────┬─────────────┬─────────────╮
                   &mkp RCLK     &mo SCROLL    &mkp LCLK     &mkp MCLK     &mo POINTER      &trans        &trans        &trans
@@ -244,13 +200,13 @@
       display-name = "Lower";
       bindings = <
 // ╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮   ╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮
-    &kp ESC       &CAC F1       &CAC F2       &CAC F3       &CAC F4       &CAC F5          &CAC F6       &CAC F7       &CAC F8       &CAC F9       &CAC F10      &kp F11
+    &kp F1        &kp F2        &kp F3        &kp F4        &kp F5        &kp F6           &kp F7        &kp F8        &kp F9        &kp F10       &kp F11       &kp F12
 // ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤   ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
-    &none         &CA Q         &kp UP        &CA E         &CA R         &CA T            &CA Y         &CA U         &CA I         &kp F12       &kp MINUS     &kp EQUAL
+    &trans        &kp INS       &kp UP        &kp PSCRN     &kp K_APP     &kp C_VOL_UP     &kp PG_UP     &kp HOME      &kp UP        &kp END       &kp MINUS     &kp EQUAL
 // ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤   ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
-    &kp CAPS      &kp LEFT      &kp DOWN      &kp RIGHT     &CA F         &CA G            &CA H         &CA J         &CA K         &CA L         &CA SEMI      &kp PG_UP
+    &kp CAPS      &kp LEFT      &kp DOWN      &kp RIGHT     &kp C_MUTE    &kp C_VOL_DN     &kp PG_DN     &kp LEFT      &kp DOWN      &kp RIGHT     &kp DEL       &kp PG_UP
 // ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤   ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
-    &trans        &CA Z         &CA X         &CA C         &CA V         &CSA F1          &kp LS(LG(GRAVE))&kp LG(GRAVE) &CA COMMA     &CA DOT       &CA FSLH      &kp PG_DN
+    &trans        &kp LC(Z)     &kp LC(X)     &kp LC(C)     &kp LC(V)     &kp LC(LS(T))    &kp LC(LS(TAB)) &kp LC(TAB)   &trans        &trans        &kp BSLH      &kp PG_DN
 // ╰─────────────┴─────────────┴─────────────┴─────────────┴─────────────┴─────────────╯   ╰─────────────┴─────────────┴─────────────┴─────────────┴─────────────┴─────────────╯
 //               ╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮   ╭─────────────┬─────────────┬─────────────╮
                   &trans        &trans        &trans        &trans        &trans           &trans        &trans        &trans
@@ -267,9 +223,9 @@
 // ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤   ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
     &trans        &trans        &CAC W        &kp C_VOL_UP  &kp LG(MINUS) &kp LG(EQUAL)    &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &kp F11       &kp F12
 // ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤   ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
-    &trans        &none         &kp C_PREV    &kp C_PP      &kp C_NEXT    &kp LG(N0)       &kp F23       &kp F24       &rgb_loc RGB_BRI&rgb_loc RGB_BRD&rgb_loc RGB_EFF&bootloader
+    &trans        &none         &kp C_PREV    &kp C_PP      &kp C_NEXT    &kp LG(N0)       &kp F23       &kp F24       &rgb_loc RGB_BRI &rgb_loc RGB_BRD &rgb_loc RGB_EFF &bootloader
 // ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤   ├─────────────┼─────────────┼─────────────┼─────────────┼─────────────┼─────────────┤
-    &trans        &none         &none         &kp C_VOL_DN  &none         &none            &bt BT_CLR    &bt BT_CLR_ALL&rgb_loc RGB_ON&rgb_loc RGB_OFF&rgb_loc RGB_HUI&trans
+    &trans        &none         &none         &kp C_VOL_DN  &none         &none            &bt BT_CLR    &bt BT_CLR_ALL &rgb_loc RGB_ON &rgb_loc RGB_OFF &rgb_loc RGB_HUI &trans
 // ╰─────────────┴─────────────┴─────────────┴─────────────┴─────────────┴─────────────╯   ╰─────────────┴─────────────┴─────────────┴─────────────┴─────────────┴─────────────╯
 //               ╭─────────────┬─────────────┬─────────────┬─────────────┬─────────────╮   ╭─────────────┬─────────────┬─────────────╮
                   &trans        &trans        &trans        &trans        &trans           &trans        &trans        &trans
