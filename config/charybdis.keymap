@@ -149,14 +149,15 @@
         ;
     };
 
-    lang_switch {        compatible = "zmk,behavior-macro";
+    lang_switch: lang_switch {
+        compatible = "zmk,behavior-macro";
         #binding-cells = <0>;
-        bindings =
-            <&macro_press &kp LALT &kp LSHFT>,
-        <&macro_tap &kp LALT>,
-        <&macro_release &kp LSHFT>;
+        wait-ms = <10>;
+        tap-ms = <10>;
+        bindings
+            = <&macro_tap &kp LALT &kp LSHFT>
+            ;
     };
-  };
 
   combos {
     compatible = "zmk,combos";
