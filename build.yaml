@@ -1,0 +1,19 @@
+---
+include:
+# Left half (peripheral)
+- board: nice_nano//zmk
+  shield: charybdis_left
+
+# Right half with trackball (peripheral in dongle mode)
+- board: nice_nano//zmk
+  shield: dongle_charybdis_right
+
+# Dongle with round GC9A01 screen (central)
+- board: nice_nano//zmk
+  shield: dongle_nice_round dongle_screen
+  snippet: studio-rpc-usb-uart
+  cmake-args: -DCONFIG_ZMK_STUDIO=y
+
+# Settings reset
+- board: nice_nano//zmk
+  shield: settings_reset

@@ -1,0 +1,6 @@
+if(TARGET app)
+  target_sources(app PRIVATE src/behaviors/behavior_rgb_local.c)
+  target_sources(app PRIVATE src/fatal_reboot.c)
+endif()
+target_sources_ifdef(CONFIG_DONGLE_ROUND_SCREEN app PRIVATE src/status_screen.c)
+target_sources_ifdef(CONFIG_DONGLE_ROUND_SCREEN_IDLE_CAT app PRIVATE src/idle_cat_images.c)

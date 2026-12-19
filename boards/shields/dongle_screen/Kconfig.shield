@@ -1,0 +1,40 @@
+config SHIELD_DONGLE_SCREEN
+	def_bool $(shields_list_contains,dongle_screen)
+
+if SHIELD_DONGLE_SCREEN
+
+config DONGLE_ROUND_SCREEN
+	bool "Enable custom round status screen for ZMK dongle"
+	default y
+	depends on ZMK_DISPLAY
+
+config DONGLE_ROUND_SCREEN_SWAP_BYTES
+	bool "Swap RGB565 bytes before sending to the GC9A01 (fixes wrong colours)"
+	default y
+	help
+	  The Zephyr gc9x01x driver sends LVGL's native little-endian RGB565
+	  as-is, but the panel wants the high byte first. Without this the
+	  colours are scrambled (red looks green, dark grey looks pale).
+	  Turn off only if colours are already correct without it.
+
+config DONGLE_ROUND_SCREEN_IDLE_CAT
+	bool "Show a tapping cat when the keyboard has been idle"
+	default y
+	depends on DONGLE_ROUND_SCREEN
+	select LV_USE_ANIMIMG
+	help
+	  After CONFIG_ZMK_IDLE_TIMEOUT without activity the status is covered by
+	  a small animated cat; any key press brings the status back.
+
+config DONGLE_ROUND_SCREEN_SWAP_SIDES
+	bool "Swap left and right halves on the round dongle screen"
+	default n
+
+config DONGLE_ROUND_SCREEN_RENDER_DELAY_MS
+	int "Delay before the status screen is redrawn after an event (ms)"
+	default 250
+	help
+	  Redraws are batched: many layer/battery events inside this window
+	  cause a single redraw. Larger = less CPU/SPI load, slower updates.
+
+endif

@@ -1,0 +1,60 @@
+manifest:
+  remotes:
+  - name: zmkfirmware
+    url-base: https://github.com/zmkfirmware
+  - name: badjeff
+    url-base: https://github.com/badjeff
+  - name: carrefinho
+    url-base: https://github.com/carrefinho
+  - name: englmaxi
+    url-base: https://github.com/englmaxi
+  - name: hitsmaxft
+    url-base: https://github.com/hitsmaxft
+  - name: mjmjm0101
+    url-base: https://github.com/mjmjm0101
+  - name: kaievns
+    url-base: https://github.com/kaievns
+  - name: oleksandrmaslov
+    url-base: https://github.com/oleksandrmaslov
+  # - name: xinyun2020              # alternative accel (sigmoid + 1 Euro filter), see readme in trackball_processors.dtsi
+  #   url-base: https://github.com/xinyun2020
+  projects:
+  - name: zmk
+    remote: zmkfirmware
+    revision: main
+    import: app/west.yml
+  - name: zmk-pmw3610-driver
+    remote: badjeff
+    revision: zmk-0.4
+  - name: prospector-zmk-module
+    remote: carrefinho
+    revision: feat/new-status-screens
+  - name: zmk-dongle-display
+    remote: englmaxi
+    revision: main
+  - name: zmk-dongle-screen-engine
+    remote: hitsmaxft
+    revision: v1.1.2
+    path: modules/zmk-dongle-screen-engine
+  - name: zdse-themes
+    remote: hitsmaxft
+    revision: v1.0.0
+    path: modules/zdse-themes
+  # --- Trackball smoothing modules (pinned to commits; bump deliberately) ---
+  # iOS-style inertial scroll (central side only: dongle / standalone-right)
+  - name: zmk-input-processor-scroll-inertia
+    remote: mjmjm0101
+    revision: f7dadefee453d555fe066d13a3de3bb60739b45e
+  # spike filter + response curve
+  - name: zmk-trackball-processors
+    remote: kaievns
+    revision: 4fb5c8ca4b6cbabf1a7b46db8c5520e975759793
+  # velocity based pointer acceleration (&pointer_accel)
+  - name: zmk-pointing-acceleration
+    remote: oleksandrmaslov
+    revision: 0da8f97f8f2abb18fcc9d488b25357511922cf32
+  # - name: zmk-input-processor-accel   # alternative to the one above, don't enable both
+  #   remote: xinyun2020
+  #   revision: 37bd7b787db2f2ae0c5c335a6b202fdd4bf2c32c
+  self:
+    path: config
