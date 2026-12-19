@@ -31,8 +31,8 @@
  * Unreferenced nodes are dropped from the build (/omit-if-no-ref/) so nothing else changes.
  */
 
-// Acceleration: slow movement unchanged (1.0x), fast movement up to 2.0x on top of the
-// existing &zip_xy_scaler 3 2 (so slow speed feels exactly like before).
+// Acceleration: slow movement unchanged (1.0x), fast movement up to 2.0x.
+// Sensor is 500 CPI with no extra scaler on BASE/POINTER, so all speed-up comes from here.
 &pointer_accel {
     input-type = <INPUT_EV_REL>;
     track-remainders;
@@ -74,13 +74,9 @@
         input-processors = <&zip_xy_transform (INPUT_TRANSFORM_Y_INVERT)>, <&zip_xy_to_scroll_mapper>, <&scroll_inertia>, <&zip_scroll_scaler 1 40>; \
     }; \
     \
+    /* BASE and POINTER: sensor runs at 500 CPI (charybdis_right_common.dtsi), scale 1:1,\
+       speed comes from &pointer_accel only */ \
     move { \
-        layers = <BASE>; \
-        input-processors = <&zip_spike_filter 3>, <&pointer_accel>, <&zip_xy_scaler 3 2>; \
-    }; \
-    \
-    /* POINTER layer: sensor is 800 CPI, scale 5/8 -> effective 500 CPI (set the last two numbers to CPI/800) */ \
-    move_pointer { \
-        layers = <POINTER>; \
-        input-processors = <&zip_spike_filter 3>, <&pointer_accel>, <&zip_xy_scaler 5 8>; \
+        layers = <BASE POINTER>; \
+        input-processors = <&zip_spike_filter 3>, <&pointer_accel>; \
     };
