@@ -20,8 +20,8 @@ A fork of [choovick/zmk-config-charybdis](https://github.com/choovick/zmk-config
 ## Dongle screen
 
 <p align="center">
-  <img src="docs/images/dongle-screen-1.jpg" alt="Dongle screen: base layer" width="320">
-  <img src="docs/images/dongle-screen-2.jpg" alt="Dongle screen: batteries and Caps" width="320">
+  <img src="docs/images/dongle-screens.jpg" alt="Dongle screen states" width="520"><br>
+  <sub>Top row: BASE layer, BASE with Caps Lock. Bottom row: left half offline, mouse mode.</sub>
 </p>
 
 | Element | What it shows |
@@ -103,18 +103,37 @@ Sensor CPI is 600. To disable an effect, remove it from the `input-processors` l
 
 ## Keymap
 
-<p align="center">
-  <img src="docs/images/layer-base.png" alt="BASE" width="49%">
-  <img src="docs/images/layer-pointer.png" alt="POINTER" width="49%">
-</p>
-<p align="center">
-  <img src="docs/images/layer-lower.png" alt="LOWER" width="49%">
-  <img src="docs/images/layer-raise.png" alt="RAISE" width="49%">
-</p>
-<p align="center">
-  <img src="docs/images/layer-symbols.png" alt="SYMBOLS" width="49%">
-  <img src="docs/images/layer-boot.png" alt="BOOT" width="49%">
-</p>
+<details open>
+<summary><b>BASE</b></summary>
+<img src="docs/images/layer-base.png" alt="BASE" width="100%">
+</details>
+
+<details>
+<summary><b>POINTER</b></summary>
+<img src="docs/images/layer-pointer.png" alt="POINTER" width="100%">
+</details>
+
+<details>
+<summary><b>LOWER</b></summary>
+<img src="docs/images/layer-lower.png" alt="LOWER" width="100%">
+</details>
+
+<details>
+<summary><b>RAISE</b></summary>
+<img src="docs/images/layer-raise.png" alt="RAISE" width="100%">
+</details>
+
+<details>
+<summary><b>SYMBOLS</b></summary>
+<img src="docs/images/layer-symbols.png" alt="SYMBOLS" width="100%">
+</details>
+
+<details>
+<summary><b>BOOT</b></summary>
+<img src="docs/images/layer-boot.png" alt="BOOT" width="100%">
+</details>
+
+`CA` = Ctrl+Alt, `CAC` = Ctrl+Alt+Cmd, `CSA` = Ctrl+Shift+Alt. Small text under a key is its hold action. Pink marks the key that activates the layer.
 
 | # | Layer | Purpose |
 |---|---|---|
