@@ -45,7 +45,9 @@ LOG_MODULE_DECLARE(zmk, CONFIG_ZMK_LOG_LEVEL);
 #define LY_POINTER   1
 #define LY_SCROLL    5
 #define LY_SNIPING   6
-#define LY_AUTOMOUSE 8
+/* Layer 8 is the BOOT service layer (see charybdis.keymap), NOT an auto-mouse layer:
+ * it must show up by name in the layer pill. */
+#define LY_BOOT      8
 
 /* Mouse state shown by the small pill under the layer name (variant B) */
 enum { MM_NONE = 0, MM_MOUSE, MM_SCROLL, MM_SNIPE };
@@ -440,7 +442,7 @@ ZMK_SUBSCRIPTION(widget_batt, zmk_peripheral_battery_state_changed);
 
 static bool is_mouse_layer(int idx)
 {
-    return idx == LY_POINTER || idx == LY_SCROLL || idx == LY_SNIPING || idx == LY_AUTOMOUSE;
+    return idx == LY_POINTER || idx == LY_SCROLL || idx == LY_SNIPING;
 }
 
 /* The layer pill shows the highest active NON-mouse layer; POINTER (auto-mouse),
@@ -459,7 +461,7 @@ static struct upd_state layer_get_state(const zmk_event_t *eh)
             has_snipe = true;
         } else if (i == LY_SCROLL) {
             has_scroll = true;
-        } else if (i == LY_POINTER || i == LY_AUTOMOUSE) {
+        } else if (i == LY_POINTER) {
             has_ptr = true;
         } else if (!base_found) {
             base = i;
