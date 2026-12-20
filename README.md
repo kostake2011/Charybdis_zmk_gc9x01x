@@ -55,10 +55,6 @@ Pin numbers are Pro Micro style (the labels printed on the nice!nano).
 
 SPI runs at 24 MHz. If the screen is upside down in your case, uncomment `orientation = "180"` in [`dongle_screen.overlay`](boards/shields/dongle_screen/dongle_screen.overlay). If the backlight is too bright, put a series resistor in the BLK line.
 
-<p align="center">
-  <img src="docs/images/dongle-wiring.jpg" alt="Dongle wiring" width="520">
-</p>
-
 ## Hardware
 
 | Device | Controller | Firmware (shield) |

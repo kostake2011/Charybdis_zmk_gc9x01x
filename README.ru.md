@@ -55,10 +55,6 @@
 
 SPI работает на 24 МГц. Если экран стоит вверх ногами, в [`dongle_screen.overlay`](boards/shields/dongle_screen/dongle_screen.overlay) раскомментируйте `orientation = "180"`. Если подсветка слишком яркая, можно включить резистор последовательно в линию BLK.
 
-<p align="center">
-  <img src="docs/images/dongle-wiring.jpg" alt="Распайка донгла" width="520">
-</p>
-
 ## Железо
 
 | Устройство | Контроллер | Прошивка (shield) |
