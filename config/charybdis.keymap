@@ -329,6 +329,7 @@
      *   top-left corner  = LEFT half bootloader   top-right corner = RIGHT half bootloader
      *   row 2 corners    = soft reset of that half
      *   inner top keys together (pos 5+6, combo) = DONGLE bootloader
+     *   row 3: A S D F    = Bluetooth profiles 0-3, ";" = clear current profile
      *   bottom corners   = back to BASE */
     boot_layer {
       label = "BOOT";
@@ -336,7 +337,7 @@
       bindings = <
       &bootloader  &none        &none        &none        &none        &none          &none        &none        &none        &none        &none        &bootloader  
       &sys_reset   &none        &none        &none        &none        &none          &none        &none        &none        &none        &none        &sys_reset   
-      &none        &none        &none        &none        &none        &none          &none        &none        &none        &none        &none        &none        
+      &none        &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &none          &none        &none        &none        &none        &bt BT_CLR   &none       
       &to BASE     &none        &none        &none        &none        &none          &none        &none        &none        &none        &none        &to BASE     
       &none        &none        &none        &none        &none        
       &none        &none        &none        

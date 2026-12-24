@@ -15,7 +15,7 @@ A fork of [choovick/zmk-config-charybdis](https://github.com/choovick/zmk-config
 - Smoothing modules: spike filter, velocity-based pointer acceleration, inertial scroll.
 - BOOT layer: enter the bootloader of any of the three devices from the keyboard, no reset buttons needed.
 - Combos for unlocking ZMK Studio and toggling a gaming layer.
-- `build.yaml` trimmed to what is actually used: left half, right half, dongle and settings reset.
+- `build.yaml` trimmed to what is actually used: left half, right half (with and without the dongle), dongle and settings reset.
 
 ## Dongle screen
 
@@ -159,10 +159,14 @@ Key positions: row 1 is 0–11 (left to right), row 2 is 12–23, row 3 is 24–
 | Dongle bootloader | On the BOOT layer, the two inner top keys together (5 + 6) |
 | Soft reset of a half | On the BOOT layer, the outer keys of row 2 (12 and 23) |
 | Leave the BOOT layer | Bottom corner keys (36 or 47) |
+| Select Bluetooth profile 0–3 | On the BOOT layer, A, S, D, F |
+| Clear the current profile | On the BOOT layer, `;` |
 
-Combos run on the central, which is the dongle, so the BOOT layer is always reachable while the dongle is powered. Keys on the BOOT layer act on the half they are pressed on.
+Combos run on the central (the dongle, or the right half without it), so the BOOT layer is reachable while the central is powered. Without the dongle, the 5 + 6 combo puts the right half into the bootloader.
 
-ZMK Studio is enabled in the dongle build only (`snippet: studio-rpc-usb-uart`). Connect the dongle over USB, unlock with the combo and open [studio.zmk.dev](https://zmk.studio).
+Return to BASE after selecting a profile. Keys on the BOOT layer act on the half they are pressed on.
+
+ZMK Studio is enabled in the central builds: the dongle and the standalone right half (`snippet: studio-rpc-usb-uart`). Connect that device over USB, unlock with the combo and open [studio.zmk.dev](https://zmk.studio).
 
 ## Building
 
@@ -171,12 +175,13 @@ ZMK Studio is enabled in the dongle build only (`snippet: studio-rpc-usb-uart`).
 1. Fork the repository.
 2. Any push starts a build; the `.uf2` files are in the Actions artifacts.
 
-Four firmwares are built:
+Five firmwares are built:
 
 | File | Target |
 |---|---|
 | `charybdis_left-nice_nano-zmk.uf2` | Left half |
-| `dongle_charybdis_right-nice_nano-zmk.uf2` | Right half |
+| `dongle_charybdis_right-nice_nano-zmk.uf2` | Right half, dongle mode |
+| `charybdis_right_standalone-nice_nano-zmk.uf2` | Right half, no dongle |
 | `dongle_nice_round_dongle_screen-nice_nano-zmk.uf2` | Dongle |
 | `settings_reset-nice_nano-zmk.uf2` | Settings reset |
 
@@ -189,8 +194,17 @@ See [manual_build/BUILD_README.md](manual_build/BUILD_README.md).
 ## Flashing
 
 1. Flash `settings_reset` to each device on first install or after switching modes.
-2. Flash the left half, right half and dongle with their own `.uf2`.
-3. Power on all three devices; the halves connect to the dongle on their own.
+2. Flash the mode you need:
+
+| Mode | Left | Right | Dongle |
+|---|---|---|---|
+| With dongle | `charybdis_left` | `dongle_charybdis_right` | `dongle_nice_round_dongle_screen` |
+| Without dongle | `charybdis_left` | `charybdis_right_standalone` | unplugged |
+
+3. Power on the devices: with the dongle the halves connect to it; without it the left half connects to the right one.
+4. Without the dongle, pair the right half with the computer over Bluetooth (or connect it over USB). The computer shows 6 digits: type them on the keyboard and press Enter.
+
+A new computer does not need `settings_reset`: select a free profile and pair.
 
 Enter the bootloader by double-tapping reset on the board or with the combos above. If a device does not respond, disconnect it from power, double-tap reset and drag the `.uf2` onto the drive that appears.
 
